@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReVise Wall — Dekho. Samjho. Yaad Karo.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --cream: #f5f0e8;
+    --yellow: #f5c518;
+    --orange: #ff6b2b;
+    --blue: #1a1aff;
+    --white: #ffffff;
+    --gray: #6b6b7a;
+    --light: #f9f7f3;
+    --card-bg: #13131a;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ink);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--yellow);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--yellow);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.3s ease;
+    mix-blend-mode: difference;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    backdrop-filter: blur(20px);
+    background: rgba(10,10,15,0.85);
+    border-bottom: 1px solid rgba(245,197,24,0.15);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--yellow); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--yellow); }
+  .nav-cta {
+    background: var(--yellow);
+    color: var(--ink) !important;
+    font-weight: 600 !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 4px;
+    transition: all 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--orange) !important; color: var(--white) !important; }
+
+  /* LANG TOGGLE */
+  .lang-toggle {
+    display: flex; gap: 0.4rem;
+    background: rgba(255,255,255,0.07);
+    border-radius: 6px;
+    padding: 0.3rem;
+  }
+  .lang-btn {
+    border: none; background: none;
+    color: rgba(255,255,255,0.5);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .lang-btn.active {
+    background: var(--yellow);
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 75% 40%, rgba(245,197,24,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 20% 80%, rgba(255,107,43,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 10%, rgba(26,26,255,0.05) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(245,197,24,0.12);
+    border: 1px solid rgba(245,197,24,0.3);
+    color: var(--yellow);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    width: fit-content;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+    max-width: 900px;
+  }
+  .hero-title .accent { color: var(--yellow); }
+  .hero-title .stroke {
+    -webkit-text-stroke: 2px var(--white);
+    color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.6);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+    margin-bottom: 4rem;
+  }
+  .btn-primary {
+    background: var(--yellow);
+    color: var(--ink);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 1rem 2.2rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    transition: all 0.25s;
+    letter-spacing: -0.01em;
+  }
+  .btn-primary:hover { background: var(--orange); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255,107,43,0.35); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 1rem 2.2rem;
+    border-radius: 6px;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    transition: all 0.25s;
+  }
+  .btn-secondary:hover { border-color: var(--yellow); color: var(--yellow); }
+
+  .hero-stats {
+    display: flex; gap: 3rem;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat { display: flex; flex-direction: column; gap: 0.2rem; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--yellow);
+    letter-spacing: -0.03em;
+  }
+  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.45); font-weight: 300; }
+
+  /* Floating poster mockups */
+  .hero-visual {
+    position: absolute;
+    right: -2rem; top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    width: 460px;
+    animation: fadeLeft 0.8s 0.3s ease both;
+  }
+  @keyframes fadeLeft { from{opacity:0;transform:translateY(-50%) translateX(60px)} to{opacity:1;transform:translateY(-50%) translateX(0)} }
+  .mock-poster {
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex; flex-direction: column;
+    gap: 0.6rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .mock-poster:hover { transform: translateY(-6px) rotate(-1deg); }
+  .mp-1 { background: linear-gradient(135deg, #1a1a2e, #16213e); height: 200px; }
+  .mp-2 { background: linear-gradient(135deg, #1a0a00, #2d1200); height: 160px; margin-top: 2rem; }
+  .mp-3 { background: linear-gradient(135deg, #0a1a0a, #0d2d0d); height: 160px; margin-top: -2rem; }
+  .mp-4 { background: linear-gradient(135deg, #1a001a, #2d002d); height: 200px; }
+  .mp-tag {
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: rgba(245,197,24,0.2);
+    color: var(--yellow);
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    width: fit-content;
+  }
+  .mp-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    line-height: 1.2;
+    color: var(--white);
+  }
+  .mp-lines { display: flex; flex-direction: column; gap: 0.3rem; margin-top: auto; }
+  .mp-line {
+    height: 4px; border-radius: 2px;
+    background: rgba(255,255,255,0.12);
+  }
+  .mp-line.accent { background: var(--yellow); width: 60%; }
+  .mp-line.short { width: 75%; }
+  .mp-badge {
+    position: absolute; top: 0.8rem; right: 0.8rem;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 700;
+  }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    overflow: hidden;
+    background: var(--yellow);
+    padding: 0.85rem 0;
+    position: relative;
+  }
+  .marquee-track {
+    display: flex; gap: 2rem;
+    white-space: nowrap;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--ink);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 1rem;
+    flex-shrink: 0;
+  }
+  .marquee-dot { width: 5px; height: 5px; background: var(--ink); border-radius: 50%; opacity: 0.4; }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* SECTION COMMONS */
+  section { padding: 7rem 4rem; }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .section-label::before { content: ''; width: 24px; height: 1px; background: var(--yellow); display: block; }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+  }
+  .section-sub {
+    color: rgba(255,255,255,0.55);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 500px;
+    font-weight: 300;
+  }
+
+  /* CATEGORIES */
+  .categories { background: #0d0d14; }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .cat-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .cat-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: 16px;
+  }
+  .cat-card:hover { transform: translateY(-6px); border-color: rgba(245,197,24,0.3); }
+  .cat-card:hover::before { opacity: 1; }
+  .cat-card:nth-child(1)::before { background: linear-gradient(135deg, rgba(26,26,255,0.08),transparent); }
+  .cat-card:nth-child(2)::before { background: linear-gradient(135deg, rgba(255,107,43,0.08),transparent); }
+  .cat-card:nth-child(3)::before { background: linear-gradient(135deg, rgba(0,200,100,0.08),transparent); }
+  .cat-card:nth-child(4)::before { background: linear-gradient(135deg, rgba(245,197,24,0.08),transparent); }
+  .cat-card:nth-child(5)::before { background: linear-gradient(135deg, rgba(180,0,255,0.08),transparent); }
+  .cat-icon {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1.4rem;
+  }
+  .cat-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+  .cat-desc { color: rgba(255,255,255,0.45); font-size: 0.88rem; line-height: 1.6; margin-bottom: 1.4rem; font-weight: 300; }
+  .cat-count {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--yellow);
+    letter-spacing: 0.05em;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .cat-count::after { content: '→'; }
+
+  /* HOW IT WORKS */
+  .how { background: var(--ink); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+    position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 2.5rem; left: 16.6%; right: 16.6%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+  }
+  .step {
+    display: flex; flex-direction: column;
+    align-items: flex-start;
+    padding: 2rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .step:hover { background: rgba(245,197,24,0.04); border-color: rgba(245,197,24,0.2); }
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.75rem;
+    color: var(--yellow);
+    letter-spacing: 0.1em;
+    background: rgba(245,197,24,0.1);
+    border: 1px solid rgba(245,197,24,0.25);
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 0.7rem;
+    letter-spacing: -0.02em;
+  }
+  .step-desc { color: rgba(255,255,255,0.45); font-size: 0.9rem; line-height: 1.65; font-weight: 300; }
+
+  /* POSTER GALLERY */
+  .gallery { background: #0d0d14; overflow: hidden; }
+  .gallery-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+  .poster-scroll {
+    display: flex; gap: 1.5rem;
+    overflow-x: auto;
+    padding-bottom: 1.5rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .poster-scroll::-webkit-scrollbar { display: none; }
+  .poster-card {
+    flex-shrink: 0;
+    width: 220px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: var(--card-bg);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .poster-card:hover { transform: translateY(-8px) scale(1.02); border-color: rgba(245,197,24,0.4); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+  .poster-preview {
+    height: 280px;
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .poster-preview::after {
+    content: 'FREE PREVIEW';
+    position: absolute;
+    top: 1rem; right: -1.5rem;
+    background: var(--orange);
+    color: white;
+    font-size: 0.5rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 2rem;
+    transform: rotate(45deg);
+  }
+  .pp-subject {
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(255,255,255,0.5);
+  }
+  .pp-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    line-height: 1.2;
+    color: white;
+  }
+  .pp-points { display: flex; flex-direction: column; gap: 0.4rem; }
+  .pp-point {
+    display: flex; align-items: center; gap: 0.4rem;
+    font-size: 0.7rem; color: rgba(255,255,255,0.75);
+  }
+  .pp-point::before { content: '✓'; color: var(--yellow); font-weight: 700; font-size: 0.65rem; }
+  .poster-info { padding: 1rem 1.2rem; }
+  .poster-name { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.3rem; }
+  .poster-meta { font-size: 0.75rem; color: rgba(255,255,255,0.4); display: flex; justify-content: space-between; }
+  .poster-price { color: var(--yellow); font-weight: 700; }
+
+  /* PRICING */
+  .pricing { background: var(--ink); }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+    margin-top: 3.5rem;
+    align-items: start;
+  }
+  .price-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 18px;
+    padding: 2rem 1.7rem;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .price-card:hover { transform: translateY(-4px); }
+  .price-card.featured {
+    background: var(--yellow);
+    border-color: var(--yellow);
+    transform: scale(1.04);
+  }
+  .price-card.featured:hover { transform: scale(1.04) translateY(-4px); }
+  .price-card.featured * { color: var(--ink) !important; }
+  .featured-tag {
+    position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+    background: var(--orange);
+    color: white !important;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 1.2rem;
+    border-radius: 0 0 8px 8px;
+  }
+  .price-tier {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gray);
+    margin-bottom: 0.7rem;
+  }
+  .price-amount {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2.4rem;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .price-amount sup { font-size: 1rem; font-weight: 600; vertical-align: top; margin-top: 0.5rem; display: inline-block; }
+  .price-period { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-bottom: 1.5rem; }
+  .price-desc { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.6; margin-bottom: 1.8rem; font-weight: 300; }
+  .price-features { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 2rem; }
+  .price-features li {
+    font-size: 0.83rem;
+    color: rgba(255,255,255,0.7);
+    display: flex; align-items: flex-start; gap: 0.5rem;
+    line-height: 1.4;
+  }
+  .price-features li::before { content: '✓'; color: var(--yellow); font-weight: 700; flex-shrink: 0; margin-top: 0.05rem; }
+  .price-card.featured .price-features li::before { color: var(--ink); }
+  .price-btn {
+    width: 100%;
+    padding: 0.85rem;
+    border-radius: 8px;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    background: transparent;
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: -0.01em;
+  }
+  .price-btn:hover { background: rgba(255,255,255,0.08); }
+  .price-card.featured .price-btn {
+    background: var(--ink);
+    color: var(--yellow);
+    border-color: var(--ink);
+  }
+  .price-card.featured .price-btn:hover { background: #1a1a2e; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: #0d0d14; }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .testi-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.3s;
+  }
+  .testi-card:hover { border-color: rgba(245,197,24,0.2); transform: translateY(-4px); }
+  .testi-stars { color: var(--yellow); font-size: 0.9rem; margin-bottom: 1.2rem; letter-spacing: 0.1em; }
+  .testi-text { color: rgba(255,255,255,0.75); font-size: 0.92rem; line-height: 1.7; margin-bottom: 1.5rem; font-weight: 300; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 0.85rem; }
+  .testi-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .testi-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; }
+  .testi-role { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+
+  /* CTA BANNER */
+  .cta-banner {
+    background: var(--yellow);
+    padding: 5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .cta-banner-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    line-height: 1.1;
+    max-width: 600px;
+  }
+  .cta-banner-title span { -webkit-text-stroke: 2px var(--ink); color: transparent; }
+  .cta-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-dark {
+    background: var(--ink);
+    color: var(--yellow);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 1rem 2.2rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    transition: all 0.25s;
+  }
+  .btn-dark:hover { background: #1a1a2e; transform: translateY(-2px); }
+  .btn-outline-dark {
+    background: transparent;
+    color: var(--ink);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 1rem 2.2rem;
+    border-radius: 6px;
+    border: 2px solid var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    transition: all 0.25s;
+  }
+  .btn-outline-dark:hover { background: var(--ink); color: var(--yellow); }
+
+  /* FOOTER */
+  footer {
+    background: #060609;
+    padding: 4rem 4rem 2rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand .nav-logo { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+  .footer-tagline { color: rgba(255,255,255,0.4); font-size: 0.88rem; line-height: 1.65; max-width: 260px; font-weight: 300; margin-bottom: 1.5rem; }
+  .social-links { display: flex; gap: 0.75rem; }
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .social-link:hover { border-color: var(--yellow); color: var(--yellow); }
+  .footer-col h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+  .footer-col ul a {
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+  .footer-col ul a:hover { color: var(--yellow); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 1.8rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-legal { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+  .footer-made { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+  .footer-made span { color: var(--orange); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    .hero-visual { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .steps { grid-template-columns: 1fr; }
+    .steps::before { display: none; }
+    .pricing-grid { grid-template-columns: 1fr 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .cta-banner { padding: 3rem 1.5rem; }
+    .hero-stats { gap: 1.5rem; }
+    .price-card.featured { transform: scale(1); }
+    .gallery-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  }
+
+  /* WHATSAPP FLOAT */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    width: 56px; height: 56px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+    z-index: 500;
+    text-decoration: none;
+    transition: transform 0.2s;
+    animation: float 3s ease-in-out infinite;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+  /* FAQ */
+  .faq { background: var(--ink); }
+  .faq-grid { max-width: 720px; margin: 3.5rem auto 0; display: flex; flex-direction: column; gap: 1rem; }
+  .faq-item {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .faq-item.open { border-color: rgba(245,197,24,0.3); }
+  .faq-q {
+    padding: 1.3rem 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    gap: 1rem;
+  }
+  .faq-icon {
+    width: 24px; height: 24px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    transition: all 0.3s;
+    color: var(--yellow);
+  }
+  .faq-item.open .faq-icon { background: var(--yellow); color: var(--ink); transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.88rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .faq-a-inner { padding: 0 1.5rem 1.3rem; }
+  .faq-item.open .faq-a { max-height: 200px; }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/919999999999?text=Hi!%20I%20want%20to%20know%20more%20about%20ReVise%20Wall%20posters" class="whatsapp-float" target="_blank" title="Order on WhatsApp">💬</a>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Revise<span>Wall</span></a>
+  <ul class="nav-links">
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#gallery">Posters</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#order" class="nav-cta">Order Now →</a></li>
+  </ul>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('hi')">हि</button>
+    <button class="lang-btn" onclick="setLang('hl')">Hing</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-badge" data-lang-en="🇮🇳 India's #1 Revision Poster Brand" data-lang-hi="🇮🇳 भारत का नंबर 1 रिविज़न पोस्टर" data-lang-hl="🇮🇳 India ka #1 Revision Poster Brand">
+    🇮🇳 India's #1 Revision Poster Brand
+  </div>
+
+  <h1 class="hero-title">
+    <span data-lang-en="Dekho." data-lang-hi="देखो." data-lang-hl="Dekho.">Dekho.</span>
+    <span class="accent" data-lang-en=" Samjho." data-lang-hi=" समझो." data-lang-hl=" Samjho."> Samjho.</span><br>
+    <span class="stroke" data-lang-en="Yaad Karo." data-lang-hi="याद करो." data-lang-hl="Yaad Karo.">Yaad Karo.</span>
+  </h1>
+
+  <p class="hero-sub" data-lang-en="Notes banane ki zaroorat nahi. Sirf apni wall pe laga do — har cheez khud revision hoti rahegi. Engineering, Exams, Skills, aur Life." data-lang-hi="नोट्स बनाने की ज़रूरत नहीं। बस अपनी दीवार पर लगाओ — हर चीज़ खुद रिवीजन होती रहेगी।" data-lang-hl="Notes banane ki zaroorat nahi. Bas apni wall pe laga do — sab kuch automatic revision hoga. Exams, Skills, aur Life.">
+    Notes banane ki zaroorat nahi. Sirf apni wall pe laga do — har cheez khud revision hoti rahegi. Engineering, Exams, Skills, aur Life.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#gallery" class="btn-primary">Free Posters Dekho →</a>
+    <a href="#pricing" class="btn-secondary">Pricing Plans</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">50K+</span>
+      <span class="stat-label">Students using</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">500+</span>
+      <span class="stat-label">Posters available</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">200+</span>
+      <span class="stat-label">Topics covered</span>
+    </div>
+  </div>
+
+  <!-- Poster Mockups -->
+  <div class="hero-visual">
+    <div class="mock-poster mp-1">
+      <div class="mp-tag">Engineering</div>
+      <div class="mp-title">Data Structures &amp; Algo</div>
+      <div class="mp-lines">
+        <div class="mp-line accent"></div>
+        <div class="mp-line short"></div>
+        <div class="mp-line"></div>
+        <div class="mp-line short"></div>
+      </div>
+    </div>
+    <div class="mock-poster mp-2">
+      <div class="mp-tag">JEE</div>
+      <div class="mp-title">Physics Formulas</div>
+      <div class="mp-lines">
+        <div class="mp-line accent"></div>
+        <div class="mp-line"></div>
+      </div>
+    </div>
+    <div class="mock-poster mp-3">
+      <div class="mp-tag">Skills</div>
+      <div class="mp-title">Freelancing Roadmap</div>
+      <div class="mp-lines">
+        <div class="mp-line accent"></div>
+        <div class="mp-line short"></div>
+      </div>
+    </div>
+    <div class="mock-poster mp-4">
+      <div class="mp-tag">Mindset</div>
+      <div class="mp-title">Daily Routine of Winners</div>
+      <div class="mp-lines">
+        <div class="mp-line accent"></div>
+        <div class="mp-line"></div>
+        <div class="mp-line short"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Engineering <span class="marquee-dot"></span></div>
+    <div class="marquee-item">JEE / NEET <span class="marquee-dot"></span></div>
+    <div class="marquee-item">UPSC / SSC <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Class 9th & 10th <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Freelancing <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Coding Skills <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Communication <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Gym & Fitness <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Motivation <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Mind Maps <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Flowcharts <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Board Exams <span class="marquee-dot"></span></div>
+    <!-- repeat for seamless -->
+    <div class="marquee-item">Engineering <span class="marquee-dot"></span></div>
+    <div class="marquee-item">JEE / NEET <span class="marquee-dot"></span></div>
+    <div class="marquee-item">UPSC / SSC <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Class 9th & 10th <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Freelancing <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Coding Skills <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Communication <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Gym & Fitness <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Motivation <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Mind Maps <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Flowcharts <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Board Exams <span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-label">What We Cover</div>
+  <h2 class="section-title reveal">Har Student ke liye<br><span style="color:var(--yellow)">Har Topic</span> ka Poster</h2>
+  <p class="section-sub reveal">Engineering se lekar gym routine tak — sab kuch ek hi jagah, poster format mein.</p>
+
+  <div class="cat-grid">
+    <div class="cat-card reveal">
+      <div class="cat-icon" style="background:rgba(26,26,255,0.15)">🎓</div>
+      <div class="cat-title">Engineering (BTech)</div>
+      <div class="cat-desc">Sabhi branches ke sabhi semesters — CSE, ECE, ME, Civil, IT. Core subjects se advanced topics tak.</div>
+      <div class="cat-count">150+ Posters available</div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-icon" style="background:rgba(255,107,43,0.15)">🏆</div>
+      <div class="cat-title">Competitive Exams</div>
+      <div class="cat-desc">JEE, NEET, UPSC, SSC, Railway — important formulas, concepts, current affairs mind maps.</div>
+      <div class="cat-count">120+ Posters available</div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-icon" style="background:rgba(0,200,100,0.15)">📚</div>
+      <div class="cat-title">School Boards (9-12)</div>
+      <div class="cat-desc">CBSE, ICSE, State boards — Maths, Science, SST, English, Hindi. Alag alag subjects ke separate posters.</div>
+      <div class="cat-count">100+ Posters available</div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-icon" style="background:rgba(245,197,24,0.15)">💻</div>
+      <div class="cat-title">Skills & Career</div>
+      <div class="cat-desc">Coding, Freelancing, Video Editing, Communication, Digital Marketing — trending skills ke roadmaps.</div>
+      <div class="cat-count">80+ Posters available</div>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-icon" style="background:rgba(180,0,255,0.15)">🔥</div>
+      <div class="cat-title">Mindset & Life</div>
+      <div class="cat-desc">Gym routines, daily schedules, consistency trackers, motivational quotes, habit builders.</div>
+      <div class="cat-count">60+ Posters available</div>
+    </div>
+    <div class="cat-card reveal" style="border: 1px dashed rgba(245,197,24,0.3); display:flex;align-items:center;justify-content:center;text-align:center;padding:2.5rem;">
+      <div>
+        <div style="font-size:2rem;margin-bottom:1rem">✨</div>
+        <div class="cat-title" style="margin-bottom:0.5rem">Personalised Poster</div>
+        <div class="cat-desc" style="margin-bottom:1rem">Apna naam, college, goals — bilkul custom poster banao</div>
+        <div style="color:var(--yellow);font-size:0.8rem;font-weight:700">Coming Soon →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-label">Process</div>
+  <h2 class="section-title reveal">Sirf <span style="color:var(--yellow)">3 Steps</span> mein<br>Revision Ready</h2>
+
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-title">Topic Chunno</div>
+      <div class="step-desc">Apna subject, semester, ya exam choose karo. Hazar options mein se bilkul apne topic ka poster milega.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <div class="step-title">Download ya Print Karo</div>
+      <div class="step-desc">Digital PDF instant download, ya HD waterproof physical print ghar pe mangao. Dono options available hain.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <div class="step-title">Wall Pe Lagao — Ho Gaya</div>
+      <div class="step-desc">Ek baar lagao, roz dekho. Notes likhne ki zaroorat nahi — revision apne aap hota rahega.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header">
+    <div>
+      <div class="section-label">Free Preview</div>
+      <h2 class="section-title reveal">Sample <span style="color:var(--yellow)">Posters</span> Dekho</h2>
+    </div>
+    <a href="#order" class="btn-primary" style="flex-shrink:0">All Posters Dekho →</a>
+  </div>
+
+  <div class="poster-scroll">
+    <!-- Card 1 -->
+    <div class="poster-card">
+      <div class="poster-preview" style="background: linear-gradient(145deg, #0f0f2e, #1a1a4e)">
+        <div class="pp-subject">CSE — Sem 3</div>
+        <div class="pp-title">Data Structures</div>
+        <div class="pp-points">
+          <div class="pp-point">Array, Stack, Queue</div>
+          <div class="pp-point">Linked List types</div>
+          <div class="pp-point">Tree Traversals</div>
+          <div class="pp-point">Graph Algorithms</div>
+          <div class="pp-point">Big O Complexity</div>
+        </div>
+      </div>
+      <div class="poster-info">
+        <div class="poster-name">Data Structures Cheatsheet</div>
+        <div class="poster-meta"><span>A2 • HD Print</span><span class="poster-price">₹49</span></div>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="poster-card">
+      <div class="poster-preview" style="background: linear-gradient(145deg, #1a0500, #3d1000)">
+        <div class="pp-subject">JEE Physics</div>
+        <div class="pp-title">All Formulas</div>
+        <div class="pp-points">
+          <div class="pp-point">Mechanics formulas</div>
+          <div class="pp-point">Thermodynamics</div>
+          <div class="pp-point">Electricity & Magnetism</div>
+          <div class="pp-point">Optics key points</div>
+        </div>
+      </div>
+      <div class="poster-info">
+        <div class="poster-name">JEE Physics Formula Map</div>
+        <div class="poster-meta"><span>A2 • Waterproof</span><span class="poster-price">₹49</span></div>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="poster-card">
+      <div class="poster-preview" style="background: linear-gradient(145deg, #001a08, #003d14)">
+        <div class="pp-subject">Class 10 — CBSE</div>
+        <div class="pp-title">Science Mind Map</div>
+        <div class="pp-points">
+          <div class="pp-point">Physics chapters</div>
+          <div class="pp-point">Chemistry reactions</div>
+          <div class="pp-point">Biology diagrams</div>
+          <div class="pp-point">Exam tips & tricks</div>
+        </div>
+      </div>
+      <div class="poster-info">
+        <div class="poster-name">10th Science Complete</div>
+        <div class="poster-meta"><span>A1 • Double-sided</span><span class="poster-price">₹99</span></div>
+      </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="poster-card">
+      <div class="poster-preview" style="background: linear-gradient(145deg, #1a1a00, #3d3d00)">
+        <div class="pp-subject">Skills</div>
+        <div class="pp-title">Freelancing Roadmap</div>
+        <div class="pp-points">
+          <div class="pp-point">Pick your skill</div>
+          <div class="pp-point">Build portfolio</div>
+          <div class="pp-point">Find first client</div>
+          <div class="pp-point">Scale income</div>
+        </div>
+      </div>
+      <div class="poster-info">
+        <div class="poster-name">Freelancing Flowchart</div>
+        <div class="poster-meta"><span>A2 • Glossy</span><span class="poster-price">₹49</span></div>
+      </div>
+    </div>
+    <!-- Card 5 -->
+    <div class="poster-card">
+      <div class="poster-preview" style="background: linear-gradient(145deg, #1a0020, #3d0050)">
+        <div class="pp-subject">Mindset</div>
+        <div class="pp-title">Winner's Daily Routine</div>
+        <div class="pp-points">
+          <div class="pp-point">5 AM morning routine</div>
+          <div class="pp-point">Deep work blocks</div>
+          <div class="pp-point">Exercise & nutrition</div>
+          <div class="pp-point">Evening review</div>
+        </div>
+      </div>
+      <div class="poster-info">
+        <div class="poster-name">Daily Routine Poster</div>
+        <div class="poster-meta"><span>A2 • Matte</span><span class="poster-price">₹39</span></div>
+      </div>
+    </div>
+    <!-- Card 6 -->
+    <div class="poster-card">
+      <div class="poster-preview" style="background: linear-gradient(145deg, #001520, #003040)">
+        <div class="pp-subject">UPSC</div>
+        <div class="pp-title">Indian Polity Flowchart</div>
+        <div class="pp-points">
+          <div class="pp-point">Constitution basics</div>
+          <div class="pp-point">Fundamental rights</div>
+          <div class="pp-point">Parliament structure</div>
+          <div class="pp-point">Judiciary system</div>
+        </div>
+      </div>
+      <div class="poster-info">
+        <div class="poster-name">Polity Mind Map</div>
+        <div class="poster-meta"><span>A1 • Laminated</span><span class="poster-price">₹99</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-label">Pricing</div>
+  <h2 class="section-title reveal">Apne Budget mein<br><span style="color:var(--yellow)">Best Plan</span> Chunno</h2>
+  <p class="section-sub reveal">Ek single poster se lekar unlimited yearly subscription tak — sab available hai.</p>
+
+  <div class="pricing-grid">
+    <div class="price-card reveal">
+      <div class="price-tier">Single Poster</div>
+      <div class="price-amount"><sup>₹</sup>29<span style="font-size:1.2rem">–49</span></div>
+      <div class="price-period">per poster</div>
+      <div class="price-desc">Ek specific topic ka poster chahiye? Perfect for quick revision.</div>
+      <ul class="price-features">
+        <li>1 HD digital poster</li>
+        <li>Instant PDF download</li>
+        <li>Print-ready A2/A1 size</li>
+        <li>Hindi / English / Hinglish</li>
+      </ul>
+      <button class="price-btn">Buy Single →</button>
+    </div>
+
+    <div class="price-card reveal">
+      <div class="price-tier">Topic Pack</div>
+      <div class="price-amount"><sup>₹</sup>99<span style="font-size:1.2rem">–199</span></div>
+      <div class="price-period">per pack (5–10 posters)</div>
+      <div class="price-desc">Ek subject ya exam ke saare posters ek saath. Best value for students.</div>
+      <ul class="price-features">
+        <li>5–10 posters in a bundle</li>
+        <li>Full subject coverage</li>
+        <li>All formats included</li>
+        <li>WhatsApp support</li>
+      </ul>
+      <button class="price-btn">Buy Pack →</button>
+    </div>
+
+    <div class="price-card featured reveal">
+      <div class="featured-tag">Most Popular</div>
+      <div class="price-tier">Yearly All-Access</div>
+      <div class="price-amount"><sup>₹</sup>299<span style="font-size:1.2rem">–499</span></div>
+      <div class="price-period">per year — unlimited</div>
+      <div class="price-desc">Unlimited posters, har naya topic, personalized posters — sab kuch included.</div>
+      <ul class="price-features">
+        <li>500+ posters — unlimited access</li>
+        <li>New posters every week</li>
+        <li>Personalised poster (1 free)</li>
+        <li>Priority WhatsApp support</li>
+        <li>Early access to new topics</li>
+      </ul>
+      <button class="price-btn">Start for ₹299 →</button>
+    </div>
+
+    <div class="price-card reveal">
+      <div class="price-tier">Physical Print</div>
+      <div class="price-amount"><sup>₹</sup>199<span style="font-size:1.2rem">–499</span></div>
+      <div class="price-period">delivered to your door</div>
+      <div class="price-desc">HD print, waterproof, tear-proof — ghar baith ke order karo, 5-7 din mein milega.</div>
+      <ul class="price-features">
+        <li>HD 300 DPI colour print</li>
+        <li>Waterproof & tear-proof</li>
+        <li>Multiple sizes (A3/A2/A1)</li>
+        <li>Pan-India delivery</li>
+      </ul>
+      <button class="price-btn">Order Print →</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-label">Student Reviews</div>
+  <h2 class="section-title reveal">Inke marks badhe,<br><span style="color:var(--yellow)">tumhare bhi badhenge</span></h2>
+
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Mujhe notes banana bilkul pasand nahi tha. ReVise Wall ke posters lagane ke baad, formulas khud hi yaad ho gaye. DSA aur DBMS mein 85+ aaya!"</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(26,26,255,0.2);color:#6b6bff">RK</div>
+        <div>
+          <div class="testi-name">Rahul Kumar</div>
+          <div class="testi-role">BTech CSE, VIT Vellore</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"JEE Mains ki taiyari mein Physics formula poster ne game change kar diya. Bathroom aur study room dono mein laga diye — aur kaam kar gaya!"</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(255,107,43,0.2);color:#ff6b2b">PS</div>
+        <div>
+          <div class="testi-name">Priya Sharma</div>
+          <div class="testi-role">JEE 2024 — AIR 4280</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Freelancing roadmap poster dekha, ek hafte mein first client mila. Abhi ₹25K/month kama raha hoon side pe. Best ₹49 invest kiya life mein!"</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(245,197,24,0.2);color:#f5c518">AM</div>
+        <div>
+          <div class="testi-name">Arjun Mehta</div>
+          <div class="testi-role">Freelance Designer, Mumbai</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="section-label">FAQ</div>
+  <h2 class="section-title reveal" style="text-align:center">Aam <span style="color:var(--yellow)">Sawaal</span></h2>
+
+  <div class="faq-grid">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Poster download karne ke baad kahan print karein?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">Aap kisi bhi local print shop ya online printing service (like Printland, Canvaprint) pe A2 ya A1 size mein print karva sakte ho. Ya seedha humse physical print order karo — door pe deliver ho jaayega.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Kya posters Hindi mein bhi available hain?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">Haan! Har poster teen versions mein available hai — Hindi, English, aur Hinglish. Order karte waqt apna preferred language choose karo.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Yearly subscription mein kya-kya milta hai?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">500+ posters ka unlimited access, har hafte naye posters, 1 free personalised poster, priority support, aur sabhi future categories ka early access — sab kuch sirf ₹299/year mein.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Mera branch/exam list mein nahi hai — kya poster milega?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">Zaroor! WhatsApp pe message karo — hum custom poster bana dete hain. Personalised poster service ka use karo ya directly humse contact karo.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Physical print kab tak milega?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">Order confirm hone ke 5–7 working days mein pan-India delivery. HD waterproof, tear-proof quality guaranteed — ya full refund milega.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner" id="order">
+  <div class="cta-banner-title">
+    Apni <span>Wall</span> ko<br>banao apna<br>Best Teacher.
+  </div>
+  <div class="cta-actions">
+    <a href="#gallery" class="btn-dark">Free Posters Dekho →</a>
+    <a href="https://wa.me/919999999999?text=Hi!%20I%20want%20to%20order%20ReVise%20Wall%20posters" class="btn-outline-dark" target="_blank">💬 WhatsApp Order</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Revise<span>Wall</span></a>
+      <p class="footer-tagline">India ka pehla subject-to-wall revision system. Notes ki zaroorat nahi — sirf wall pe lagao aur yaad karo.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">📸</a>
+        <a href="#" class="social-link">▶️</a>
+        <a href="#" class="social-link">💬</a>
+        <a href="#" class="social-link">✈️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="#">Engineering (BTech)</a></li>
+        <li><a href="#">JEE / NEET</a></li>
+        <li><a href="#">UPSC / SSC</a></li>
+        <li><a href="#">Class 9th & 10th</a></li>
+        <li><a href="#">Skills & Career</a></li>
+        <li><a href="#">Mindset & Life</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#">Digital Posters</a></li>
+        <li><a href="#">Poster Packs</a></li>
+        <li><a href="#">Physical Print</a></li>
+        <li><a href="#">Yearly Subscription</a></li>
+        <li><a href="#">Personalised Poster</a></li>
+        <li><a href="#">College Ambassador</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-legal">© 2025 ReVise Wall. All rights reserved. Made in India 🇮🇳</div>
+    <div class="footer-made">Built with <span>♥</span> for India's students</div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 6 + 'px';
+    cursor.style.top = my - 6 + 'px';
+  });
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx - 18 + 'px';
+    ring.style.top = ry - 18 + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Language toggle
+  function setLang(lang) {
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    document.querySelectorAll(`[data-lang-${lang}]`).forEach(el => {
+      el.textContent = el.getAttribute(`data-lang-${lang}`);
+    });
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // FAQ
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
